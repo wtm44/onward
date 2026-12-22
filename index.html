@@ -53,8 +53,12 @@ button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-c
 @media(hover:hover){.name svg{opacity:0;transition:opacity .12s}.name:hover svg,.name:focus-visible svg{opacity:.75}}
 .col h2 input{flex:1;height:44px;margin:-10px 12px -10px -8px;padding:0 8px;font-weight:700;font-size:20px;background:var(--card)}
 .col h2 span{align-self:center;font-weight:500;color:color-mix(in srgb,var(--ink) 65%,transparent)}
-.col form{padding:0 12px 10px}
-.col input{width:100%;text-overflow:ellipsis;height:44px;padding:0 12px;border:0;border-radius:8px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.col form{display:flex;gap:6px;padding:0 12px 10px}
+/* appears once something is typed: phone keyboards don't always offer a key that adds */
+.go{display:none;flex:none;height:44px;padding:0 14px;border-radius:8px;background:light-dark(#14181b,#eef1f2);color:light-dark(#fff,#14181b);font-size:15px;font-weight:700}
+form:has(input:not(:placeholder-shown)) .go{display:block}
+#items .go{height:40px}
+.col input{flex:1;width:100%;text-overflow:ellipsis;height:44px;padding:0 12px;border:0;border-radius:8px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .col input::placeholder{color:color-mix(in srgb,var(--ink) 72%,transparent);opacity:1}
 .col input:focus{background:var(--card)}
 .scroller{position:relative;flex:1;overflow-y:auto;overscroll-behavior-y:contain;padding:0 12px 90px}
@@ -248,7 +252,7 @@ body:not([data-area=board]) #flip,body.drag #flip{display:none}
 <p id="none">Keep groceries, shopping and loose notes here. Open the menu to start a list or a note.</p>
 <div id="sheet" hidden>
 <div id="head"><input id="title" aria-label="Name" maxlength="60" autocomplete="off" enterkeyhint="done"><button type="button" id="drop">Delete</button></div>
-<div id="items"><div id="heads"><div class="sec" id="loose" data-s=""><ul id="open"></ul><form><input id="additem" class="addin" aria-label="Add an item" placeholder="Add an item" autocomplete="off" enterkeyhint="done" maxlength="300"><span class="grip" aria-hidden="true"></span></form></div></div><button type="button" id="addhead">Add a header</button>
+<div id="items"><div id="heads"><div class="sec" id="loose" data-s=""><ul id="open"></ul><form><input id="additem" class="addin" aria-label="Add an item" placeholder="Add an item" autocomplete="off" enterkeyhint="go" maxlength="300"><button class="go">Add</button><span class="grip" aria-hidden="true"></span></form></div></div><button type="button" id="addhead">Add a header</button>
 <div id="tidy" hidden><button type="button" id="clear">Clear ticked</button><button type="button" id="untick">Untick all</button></div></div>
 <textarea id="body" aria-label="Note" placeholder="Write anything" maxlength="50000"></textarea>
 </div>
@@ -398,7 +402,7 @@ function buildCols(){
     if(!n){
       n=el("section","col");n.dataset.c=c;
       n.innerHTML=`<h2><button type="button" class="name"><b></b>${PEN}</button><span></span></h2>
-<form><input id="add-${c}" placeholder="Add a task" autocomplete="off" enterkeyhint="done" maxlength="500"></form>
+<form><input id="add-${c}" placeholder="Add a task" autocomplete="off" enterkeyhint="go" maxlength="500"><button class="go">Add</button></form>
 <div class="scroller"><ul></ul><p class="empty" hidden></p>${c==="done"?'<button type="button" id="more" hidden></button>':""}</div>`;
     }
     n.style.setProperty("--f",colorOf(c));
@@ -572,7 +576,7 @@ const byP=(a,b)=>a[1].p-b[1].p,secNodes=new Map();
 const nextP=()=>Math.max(0,tasks.get(openId)?.q||0,...itemsOf(openId).map(([,v])=>v.p))+1;
 function secNode(id){
   const n=el("div","sec");n.dataset.s=id;
-  n.innerHTML=`<div class="hd"><button type="button" class="hname"></button><button type="button" class="x"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div><ul></ul><form><input id="add-${id}" class="addin" autocomplete="off" enterkeyhint="done" maxlength="300"></form>`;
+  n.innerHTML=`<div class="hd"><button type="button" class="hname"></button><button type="button" class="x"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div><ul></ul><form><input id="add-${id}" class="addin" autocomplete="off" enterkeyhint="go" maxlength="300"><button class="go">Add</button></form>`;
   $(".hname",n).onclick=()=>editHead(id);
   $(".x",n).onclick=()=>dropHead(id);
   $(".hd",n).append(grip());
@@ -802,6 +806,8 @@ function stopEdit(cancel){
 document.addEventListener("pointerdown",e=>{if(editing&&!editing.li.contains(e.target))closeEdit()},true);
 
 /* ---------- add ---------- */
+// tapping Add keeps the cursor (and the phone's keyboard) in the box, ready for the next one
+for(const k of ["pointerdown","mousedown"])document.addEventListener(k,e=>{if(e.target.closest?.(".go")&&document.activeElement===$("input",e.target.closest("form")))e.preventDefault()});
 board.addEventListener("submit",e=>{
   e.preventDefault();const i=$("input",e.target),t=i.value.trim();
   if(!t)return;i.value="";add(e.target.closest(".col").dataset.c,t);
