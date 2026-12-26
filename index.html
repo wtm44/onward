@@ -146,7 +146,7 @@ body[data-side=shut] .col:first-child h2{padding-left:56px}
  #shade{display:block;position:fixed;inset:0;z-index:19;background:rgb(0 0 0/.42);transition:opacity .24s,visibility 0s}
  body[data-side=shut] #shade{opacity:0;visibility:hidden;transition-delay:0s,.24s}
 }
-body:not([data-area=board]) #board,body:not([data-area=board]) #tabs,body:not([data-area=lists]) #lists,body:not([data-area=bin]) #gone{display:none}
+body:not([data-area=board]) #board,body:not([data-area=board]) #tabs,body:not([data-area=lists]) #lists,body:not([data-area=bin]) #gone,body:not([data-area=set]) #set{display:none}
 #lists{flex:1;min-height:0}
 #page{position:relative;height:100%;background:var(--pad);overflow-y:auto;padding:14px clamp(16px,4vw,56px) 90px 60px}
 #page>*{max-width:680px}
@@ -188,29 +188,43 @@ li.it input{flex:1;height:44px;padding:0;border:0;background:none;outline:0}
 #tidy{display:flex;gap:20px;padding:10px 0 4px}#tidy button{min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 #body{display:block;width:100%;min-height:45vh;padding:6px 0;border:0;background:none;resize:none;overflow:hidden;line-height:1.5}
 #none{font-size:18px;margin:20px 0}
-#gone{flex:1;min-height:0;overflow-y:auto;background:var(--todo);padding:14px clamp(16px,4vw,56px) 60px 60px}
-#gone>*{max-width:680px}
-#gone h1{margin:0;font-size:32px;line-height:52px;font-weight:700}
-#gone p{margin:0 0 16px;color:var(--soft)}
+:is(#gone,#set){flex:1;min-height:0;overflow-y:auto;background:var(--todo);padding:14px clamp(16px,4vw,56px) 60px 60px}
+:is(#gone,#set)>*{max-width:680px}
+:is(#gone,#set) h1{margin:0;font-size:32px;line-height:52px;font-weight:700}
+:is(#gone,#set) p{margin:0 0 16px;color:var(--soft)}
 #gonelist div{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;margin-bottom:6px;border-radius:8px;background:var(--card)}
 #gonelist span{flex:1;overflow-wrap:anywhere;padding:6px 0}#gonelist small{display:block;font-size:14px;color:var(--soft)}
 #gonelist button{flex:none;min-height:44px;padding:0 12px;font-size:15px;font-weight:700}
 @media(max-width:759px){
  #menu{left:4px}
- #page{padding:62px 16px 90px}#gone{padding:10px 16px 60px}#gone h1{padding-left:36px;font-size:26px}
+ #page{padding:62px 16px 90px}:is(#gone,#set){padding:10px 16px 60px}:is(#gone,#set) h1{padding-left:36px;font-size:26px}
  #head{margin-top:-52px;padding-left:36px}#title{font-size:26px}
 }
+/* settings and signing in (the version with accounts only) */
+#toset[hidden],#gate[hidden]{display:none!important}
+#set div{display:flex;align-items:center;gap:16px;padding:12px 14px;margin-bottom:6px;border-radius:8px;background:var(--card)}
+#set div span{flex:1}#set small{display:block;font-size:14px;color:var(--soft)}
+#set div button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;font-size:15px;font-weight:700;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+body[data-gate]>*:not(#gate){display:none!important}
+#gate{flex:1;height:100%;overflow-y:auto;display:grid;align-content:safe center;justify-items:center;padding:24px;background:#13512f;color:#fff}
+#gate>*{width:min(320px,100%)}
+#gate h1{display:flex;align-items:center;gap:4px;margin:0 0 22px;font-size:44px;line-height:1;letter-spacing:-.03em}#gate h1 svg{width:40px;height:40px}
+#gate label{display:block;margin-bottom:14px;font-size:15px}
+#gate input{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:0;border-radius:8px;background:#fff;color:#14181b;font-size:17px}
+#gate button{height:48px;margin-top:6px;border-radius:8px;background:#6ccf84;color:#14181b;font-weight:700}#gate button:disabled{opacity:.6}
+#gate :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#gate p{margin:0;font-size:15px;line-height:1.4}#gate p:not(:empty){margin-bottom:12px}
 /* board view 1: one column at a time, with tabs */
 body[data-cols=one][data-area=board] #menu{top:59px}
 body[data-cols=one] #plus{display:none}
-body[data-cols=one] #tabs{display:flex;justify-content:space-between;padding:4px 8px 0;background:var(--f);transition:background .15s}
+body[data-cols=one][data-area=board] #tabs{display:flex;justify-content:space-between;padding:4px 8px 0;background:var(--f);transition:background .15s}
 body[data-cols=one] #tabs.many{overflow-x:auto;scrollbar-width:none}
 #tabs bdi{overflow:hidden;text-overflow:ellipsis}#tabs span{flex:none}
 #tabs button{display:flex;align-items:center;gap:4px;flex:0 1 auto;min-height:48px;padding:0 6px;font-size:14px;white-space:nowrap;color:color-mix(in srgb,var(--ink) 72%,transparent)}
 #tabs.many button{flex:none;padding:0 10px}
 #tabs button[aria-current=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--ink)}
 #tabs button.over{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px}
-body[data-cols=one] #board{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+body[data-cols=one][data-area=board] #board{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 body[data-cols=one] #board::-webkit-scrollbar{display:none}
 body[data-cols=one] .col{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 body[data-cols=one] .col>*{width:100%;max-width:760px}
@@ -230,6 +244,13 @@ body:has(#toast:not([hidden])) #flip{translate:0 -58px}
 body:not([data-area=board]) #flip,body.drag #flip{display:none}
 #bar{position:relative;z-index:5}
 </style>
+<form id="gate" method="post" hidden>
+<h1 aria-label="Onward"><svg viewBox="12 12 72 72" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#ffffff" stroke-width="9"><path d="M57.58 18.52A31 31 0 1 0 78.08 40.50"></path><path d="M32.5 49.5L43 60L75.5 24.5"></path></g></svg>nward</h1>
+<label>Email<input id="mail" type="email" name="email" autocomplete="username" autocapitalize="off" required></label>
+<label>Password<input id="pass" type="password" name="password" autocomplete="current-password" required></label>
+<p role="alert"></p>
+<button>Sign in</button>
+</form>
 <nav id="side" aria-label="Menu">
 <div id="brand"><button type="button" id="shut" aria-label="Close menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button><span role="img" aria-label="Onward"><svg viewBox="12 12 72 72" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#6ccf84" stroke-width="9"><path d="M57.58 18.52A31 31 0 1 0 78.08 40.50"></path><path d="M32.5 49.5L43 60L75.5 24.5"></path></g></svg>nward</span></div>
 <button type="button" id="toboard">Board</button>
@@ -239,6 +260,7 @@ body:not([data-area=board]) #flip,body.drag #flip{display:none}
 <button type="button" class="new" data-new="list">+ New list</button>
 <button type="button" class="new" data-new="note">+ New note</button>
 <button type="button" id="tobin">Recently deleted <span></span></button>
+<button type="button" id="toset" hidden>Settings</button>
 </nav>
 <div id="shade"></div>
 <div id="main">
@@ -259,6 +281,11 @@ body:not([data-area=board]) #flip,body.drag #flip{display:none}
 </div>
 </section>
 <section id="gone" aria-label="Recently deleted"><h1>Recently deleted</h1><p>Kept for 7 days, then gone for good.</p><div id="gonelist"></div></section>
+<section id="set" aria-label="Settings"><h1>Settings</h1><p>Signed in as <b id="who"></b></p>
+<div><span>Download a backup<small>One file with all your tasks, lists and notes.</small></span><button type="button" id="save">Download</button></div>
+<div><span>Load a backup<small>Adds what's in the file. Nothing is removed.</small></span><button type="button" id="load">Choose file</button><input type="file" id="file" accept=".json,application/json" aria-label="Backup file" hidden></div>
+<div><span>Sign out<small>Your tasks stay saved in your account.</small></span><button type="button" id="leave">Sign out</button></div>
+</section>
 </div>
 <div id="can" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M9.5 6V3.5h5V6"/><path d="M6 6l1 14.5h10L18 6M10 10.5v6M14 10.5v6"/></svg><span>Delete</span></div>
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
@@ -282,8 +309,119 @@ function localStore(){
   return{watch(cb){cb(new Map(Object.entries(read())),false)},
     async write(id,v){const all=read();v?all[id]=v:delete all[id];localStorage.setItem(K,JSON.stringify(all))}};
 }
+/* ---------- accounts and sync through Supabase, written out here so the app needs no library ---------- */
+// {url, key} in the version that has accounts. The key is Supabase's public one: what protects the
+// tasks is the sign-in plus the database rule that each account only reaches its own rows.
+const CLOUD={url:"https://bchiukekmwzgqbennkzp.supabase.co",key:"sb_publishable_yfiBUTI3RJPezGBa7L_XpA_La65MRl6"};
+const keep=(k,v)=>{k="onward."+k;try{if(v===undefined)return JSON.parse(localStorage.getItem(k));v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}return null};
+// problems come out as {offline} (try again later), {signedOut} or {status}
+async function call(path,{method="GET",body,headers,token}={}){
+  let r;
+  try{r=await fetch(CLOUD.url+path,{method,cache:"no-store",signal:AbortSignal.timeout(20000),body:body&&JSON.stringify(body),
+    headers:{apikey:CLOUD.key,...(body&&{"Content-Type":"application/json"}),...(token&&{Authorization:"Bearer "+token}),...headers}})}
+  catch{throw{offline:true}}
+  if(r.status>=500||r.status===429||r.status===408)throw{offline:true,status:r.status};
+  if(!r.ok)throw{status:r.status};
+  return r;
+}
+const session=()=>keep("session");
+const signIn=async(kind,body)=>{
+  const s=await(await call("/auth/v1/token?grant_type="+kind,{method:"POST",body})).json();
+  keep("session",{token:s.access_token,renew:s.refresh_token,until:Date.now()+s.expires_in*1000,uid:s.user.id,mail:s.user.email});return s.access_token};
+let renewing=null;
+function token(old){
+  const s=session();if(!s)return Promise.reject({signedOut:true});
+  if(s.token!==old&&s.until-Date.now()>60000)return Promise.resolve(s.token);
+  const go=async()=>{
+    const n=session();if(!n)throw{signedOut:true};
+    if(n.token!==s.token)return n.token; // another tab has just renewed it
+    try{return await signIn("refresh_token",{refresh_token:n.renew})}
+    catch(e){if(e.offline)throw e;keep("session",null);throw{signedOut:true}}
+  };
+  return renewing||=(navigator.locks?navigator.locks.request("onward-session",go):go()).finally(()=>renewing=null);
+}
+async function authed(path,o){
+  const t=await token();
+  try{return await call(path,{...o,token:t})}
+  catch(e){if(e.status!==401)throw e;return call(path,{...o,token:await token(t)})}
+}
+function gate(msg){
+  document.body.dataset.gate="";const g=$("#gate"),p=$("p",g),b=$("button",g);g.hidden=false;p.textContent=msg||"";
+  g.onsubmit=async e=>{
+    e.preventDefault();p.textContent="";b.disabled=true;b.textContent="Signing in…";
+    try{await signIn("password",{email:$("#mail").value.trim(),password:$("#pass").value});location.reload();return}
+    catch(x){p.textContent=x.offline?"Can't reach the server. Check your connection and try again.":x.status===400||x.status===401?"That email or password isn't right.":`Couldn't sign in (error ${x.status||"unknown"}).`}
+    b.disabled=false;b.textContent="Sign in";
+  };
+}
+// Every change goes to an outbox on this device first, then to the server, so nothing typed offline is lost.
+function cloudStore({uid}){
+  const box=`onward.out.${uid}.`,out=new Map(),kept=keep("cache."+uid);
+  let server=new Map(kept||[]),show=()=>{},live=false,mark=null,turn=0,sending=null,ticking=false,timer=0,fails=0,told="";
+  try{for(const k of Object.keys(localStorage))if(k.startsWith(box))out.set(k.slice(box.length),{v:JSON.parse(localStorage.getItem(k))})}catch{}
+  const stow=(id,e)=>{try{localStorage.setItem(box+id,JSON.stringify(e.v))}catch{}};
+  const drop=(id,e)=>{if(out.get(id)!==e)return;out.delete(id);try{if(localStorage.getItem(box+id)===JSON.stringify(e.v))localStorage.removeItem(box+id)}catch{}};
+  const good=()=>{fails=0;if(told){if($("#bar span").textContent===told)$("#bar").hidden=true;told=""}};
+  const say=m=>{if(m!==told){told=m;warn(m)}};
+  function trouble(e){
+    if(e.signedOut)return gate("You've been signed out. Sign in again to carry on. Anything not saved yet is kept on this device.");
+    fails++;
+    if(!e.offline)return say(`Couldn't reach your board (error ${e.status||"unknown"}).`);
+    if(out.size)say("You're offline. Changes are kept on this device and will save when you're back.");
+    else if(fails>1||!navigator.onLine)say("Can't reach your board right now. What you see may be out of date.");
+    if(kept&&!live){live=true;mark=null;show(false)} // work from this device's copy until the server answers
+  }
+  const post=l=>authed("/rest/v1/items?on_conflict=user_id,id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:l.map(([id,e])=>({user_id:uid,id,data:e.v}))});
+  const wipe=l=>authed(`/rest/v1/items?id=in.(${l.map(([id])=>encodeURIComponent(`"${id}"`)).join(",")})`,{method:"DELETE",headers:{Prefer:"return=minimal"}});
+  const send=()=>sending||=(async()=>{
+    await null; // gather everything changed in the same moment into one request
+    try{
+      while(out.size){
+        const some=[...out].slice(0,100);
+        for(const [l,go] of [[some.filter(([,e])=>e.v),post],[some.filter(([,e])=>!e.v),wipe]]){
+          if(!l.length)continue;
+          const done=a=>{for(const [id,e] of a){e.v?server.set(id,e.v):server.delete(id);drop(id,e)}};
+          try{await go(l);done(l)}
+          catch(x){
+            if(!x.status||x.offline)throw x;
+            for(const a of l)try{await go([a]);done([a])}catch(y){if(!y.status||y.offline)throw y;a[1].bad=y;drop(...a)} // one was refused: find it, save the rest
+          }
+        }
+      }
+      good();
+    }catch(e){trouble(e)}
+    turn++;sending=null;keep("cache."+uid,[...server]);show(!live);
+  })();
+  async function pull(){
+    const at=turn,r=await authed("/rest/v1/items?select=updated_at&order=updated_at.desc&limit=1",{headers:{Prefer:"count=exact"}});
+    const now=(r.headers.get("content-range")||Math.random())+JSON.stringify(await r.json());
+    if(now===mark)return;
+    const all=[];
+    for(;;){const l=await(await authed(`/rest/v1/items?select=id,data&order=id&limit=1000&offset=${all.length}`)).json();all.push(...l);if(l.length<1000)break}
+    if(at!==turn||sending||out.size)return; // something was saved meanwhile, so this copy is already old
+    server=new Map(all.map(o=>[o.id,o.data]));mark=now;live=true;keep("cache."+uid,[...server]);show(false);
+  }
+  async function tick(){
+    clearTimeout(timer);if(document.hidden||ticking||document.body.dataset.gate!=null)return;
+    ticking=true;
+    try{if(out.size)await send();if(!out.size){await pull();good()}}catch(e){trouble(e)}
+    ticking=false;timer=setTimeout(tick,fails?5000:mark===null?300:8000);
+  }
+  return{
+    watch(cb){
+      show=cached=>{const m=new Map(server);for(const [id,e] of out)e.v?m.set(id,e.v):m.delete(id);cb(m,cached)};
+      if(kept||out.size)show(true);
+      tick();document.addEventListener("visibilitychange",tick);addEventListener("online",tick);addEventListener("focus",tick);
+    },
+    async write(id,v){const e={v};out.set(id,e);stow(id,e);turn++;await send();if(e.bad)throw e.bad},
+    async leave(){await send();if(out.size)return false;
+      try{await authed("/auth/v1/logout?scope=local",{method:"POST"})}catch{}
+      keep("session",null);keep("cache."+uid,null);return true}
+  };
+}
 async function openStore(){
-  if(!window.claude?.use){warn("Test version: tasks here are saved in this browser only.");return localStore()}
+  if(CLOUD){const s=session();if(s)return cloudStore(s);gate();return new Promise(()=>{})}
+  if(!window.claude?.use)return localStore();
   const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
   const uid=db&&await user?.id();
   if(!uid){warn("Not signed in, so tasks are saved in this browser only.");return localStore()}
@@ -314,7 +452,7 @@ function put(id,v){
   });
   chain.set(id,job);
 }
-const slow=setTimeout(()=>warn("Can't reach your saved board yet. Anything you add will save once it connects."),10000);
+const slow=CLOUD?0:setTimeout(()=>warn("Can't reach your saved board yet. Anything you add will save once it connects."),10000);
 ready.then(s=>s.watch((m,cached)=>{
   saved=m;const next=new Map(m);
   for(const id of pending.keys())tasks.has(id)?next.set(id,tasks.get(id)):next.delete(id);
@@ -670,7 +808,7 @@ let area="board";
 function setArea(a){
   if(area==="lists")saveSheet();
   if(colEdit)closeCol(true);
-  area=a;recall("area",a);document.body.dataset.area=a;pinMenu();$("#toboard").setAttribute("aria-current",a==="board");$("#tobin").setAttribute("aria-current",a==="bin");
+  area=a;recall("area",a);document.body.dataset.area=a;pinMenu();$("#toboard").setAttribute("aria-current",a==="board");$("#tobin").setAttribute("aria-current",a==="bin");$("#toset").setAttribute("aria-current",a==="set");
   render();
   if(a==="board"){if(one())go(view)}else if(a==="lists"&&!body.hidden)fitBody();
 }
@@ -688,6 +826,7 @@ $("#menu").onclick=()=>side(true,true);
 $("#shut").onclick=$("#shade").onclick=()=>side(false,true);
 $("#tobin").onclick=()=>{setArea("bin");tuck()};
 $("#toboard").onclick=()=>{setArea("board");tuck()};
+$("#toset").onclick=()=>{setArea("set");tuck()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&narrow.matches&&document.body.dataset.side==="open")side(false,true)});
 
 /* ---------- columns: rename, move, add, delete ---------- */
@@ -955,6 +1094,29 @@ let tt;
 function toast(msg,undo){const t=$("#toast");$("span",t).textContent=msg;t.hidden=false;$("button",t).hidden=!undo;$("button",t).onclick=()=>{t.hidden=true;undo()};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)}
 function warn(msg){const b=$("#bar");b.dataset.slow=msg.startsWith("Can't reach")?"1":"";$("span",b).textContent=msg;b.hidden=false}
 $("#bar button").onclick=()=>$("#bar").hidden=true;
+
+/* ---------- settings: backup and signing out ---------- */
+if(CLOUD){
+  $("#toset").hidden=false;$("#who").textContent=session()?.mail||"";
+  $("#save").onclick=async()=>{
+    if(!loaded)return toast("Your board is still loading.");
+    saveSheet();
+    const name=`Onward backup ${dayKey()}.json`,f=new File([JSON.stringify({app:"onward",version:1,saved:new Date().toISOString(),items:Object.fromEntries(tasks)},null,1)],name,{type:"application/json"});
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==="AbortError")return}
+    const a=el("a");a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  };
+  $("#load").onclick=()=>loaded?$("#file").click():toast("Your board is still loading.");
+  $("#file").onchange=async e=>{
+    const f=e.target.files[0];e.target.value="";if(!f)return;
+    let l;try{const b=JSON.parse(await f.text());l=b.app==="onward"&&Object.entries(b.items)}catch{}
+    if(!l||!l.every(([id,v])=>id&&id.length<=100&&v&&typeof v==="object"&&!Array.isArray(v)))return warn("That file isn't an Onward backup, so nothing was loaded.");
+    if(tasks.size&&!confirm("Load this backup?\n\nIt adds what's in the file. Anything on your board that's also in the file goes back to how it was in the backup. Nothing is removed."))return;
+    for(const [id,v] of l)put(id,v);
+    const n=(k,w)=>{const c=l.filter(([,v])=>k(v)).length;return`${c} ${w}${c===1?"":"s"}`};
+    toast(`Loaded ${n(v=>v.c&&v.c!=="trash","task")}, ${n(v=>v.k==="list"&&!v.x,"list")} and ${n(v=>v.k==="note"&&!v.x,"note")}`);
+  };
+  $("#leave").onclick=async()=>{saveSheet();if(await(await ready).leave())location.reload();else toast("Some changes haven't saved yet. Connect, then sign out.")};
+}
 
 /* ---------- start ---------- */
 $("#loose form .grip").innerHTML=GRIP;

@@ -23,10 +23,10 @@ One HTML file with plain JavaScript and CSS. No build step and no libraries.
 
 To run it locally, serve the folder (`python3 -m http.server`) and open http://localhost:8000.
 
-## Status
+## Accounts and sync
 
-Test version: tasks are saved in the browser you use, and don't sync between devices yet. Accounts and sync are next, using Supabase.
+Tasks are stored in Supabase and sync between devices. Each account can only reach its own rows, enforced by the database. Sign-ups are closed.
 
-Storage sits in one function, `openStore()`, so the backend can change without touching the rest.
+Changes made without a connection are kept on the device and saved once it's back. Settings has a backup you can download and load again.
 
-**Never commit the Supabase secret key.** Only the publishable key belongs in this repo.
+The key in `index.html` is Supabase's publishable key, which is meant to be public. **Never commit the secret key, or a backup file.**
